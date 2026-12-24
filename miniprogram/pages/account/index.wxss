@@ -1,0 +1,6 @@
+.portrait{width:98rpx;height:98rpx;border-radius:18rpx;background:#113b43;border:1px solid #276059}
+.portrait image{height:60rpx;width:60rpx}
+.stats{text-align:center}
+.stats .title{margin-bottom:6rpx}
+.stats .grow+.grow{border-left:1px solid #254657}
+.ticket{border-top:1px solid #254657;margin-top:22rpx;padding-top:22rpx}

@@ -1,0 +1,32 @@
+<view class="guide" wx:if="{{trip}}">
+  <view class="bar spread" wx:if="{{leg}}">
+    <view>
+      <view class="small">本段剩余 · 模拟行驶</view>
+      <view class="title">{{leftKm}} 公里 · {{leftMin}} 分钟</view>
+    </view>
+    <view class="play" bindtap="play">{{playing?'暂停':progress===1?'重新播放':progress?'继续':'开始模拟'}}</view>
+    <view class="line" style="width:{{progress*100}}%"/>
+  </view>
+  <view class="overview spread" wx:else>
+    <view><text class="bold">{{trip.km}} 公里</text> · {{trip.mins}} 分钟 · {{trip.count}} 站</view>
+    <view class="blue" bindtap="full">查看全程</view>
+  </view>
+  <view class="timing spread {{timing.level}}" wx:if="{{timing}}">
+    <text>{{timing.end?'预约截止 '+timing.end:'预约时限'}}</text>
+    <text>{{timing.level==='near'?'临近超时 · ':''}}{{timing.text}}</text>
+  </view>
+  <view class="map-area"><road-map id="map" trip="{{trip}}" leg="{{leg}}" focus="{{focus}}" progress="{{progress}}" bind:pick="pick"/></view>
+  <view class="details">
+    <view class="spread">
+      <view class="head">{{point.title}}</view>
+      <view class="tag gap">{{point.type==='处置单位'?'交接点':'收集点'}}</view>
+    </view>
+    <view class="medium muted space">{{point.address}} {{point.site}}</view>
+    <view class="small muted space" wx:if="{{!leg}}">{{point.coord}} · WGS84</view>
+    <view class="note space">{{leg?'基于平台离线路网模拟，不可用于实际行车。':'点击地图标记可查看站点，点位均为模拟。'}}</view>
+    <view class="row space-lg">
+      <button class="secondary grow" bindtap="locate">微信地图</button>
+      <button class="grow gap-lg" wx:if="{{leg}}" bindtap="arrive">{{trip.current.end?'已到处理厂':'已到达'}}</button>
+    </view>
+  </view>
+</view>

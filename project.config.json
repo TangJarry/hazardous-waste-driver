@@ -1,0 +1,17 @@
+{
+  "description": "东莞危废水收运 · 司机端",
+  "appid": "touristappid",
+  "projectname": "hazardous-waste-driver",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "miniprogram/",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "coverView": true,
+    "urlCheck": true
+  }
+}

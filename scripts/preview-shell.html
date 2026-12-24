@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>危废监管平台 · 收运司机端预览</title>
+<style>
+*{box-sizing:border-box}
+body{background:#102736;margin:0;display:grid;place-items:center;min-height:100dvh;color:#ebf8fc;font-family:system-ui,"Microsoft YaHei",sans-serif}
+#phone{transform:translateZ(0);width:min(100vw,393px);height:min(100dvh,852px);display:flex;flex-direction:column;background:#091c29;position:relative;overflow:hidden}
+@media(min-width:540px){#phone{height:min(96dvh,852px);border-radius:30px;box-shadow:0 24px 70px #01070c88}}
+#page{flex:1;overflow-y:auto;scrollbar-width:none}
+#native{height:58px;text-align:center;line-height:58px;font-weight:600;position:relative}
+#back{position:absolute;left:0;top:0;font-size:28px;width:46px;line-height:54px}
+#capsule{position:absolute;top:15px;right:12px;width:77px;height:29px;display:flex;align-items:center;justify-content:space-around;border:1px solid #6e9baa52;border-radius:22px;background:#06121d91;font-size:14px;color:#e3fafc;pointer-events:none;z-index:20}
+#capsule i{height:14px;border-right:1px solid #6892a859}
+#tabs{display:flex;height:63px;box-shadow:0 -2px 10px #24497009;z-index:12;background:#091c29;border-top:1px solid #234657}
+#tabs>div{flex:1;text-align:center;padding:7px 0 0;font-size:11px}
+#tabs img{display:block;margin:0 auto 3px;width:25px;height:25px}
+#back,#tabs>div,[data-action],button{cursor:pointer}
+[hidden]{display:none!important}
+input,textarea,button{min-width:0;font:inherit;color:inherit;border:0;outline:0;background:transparent}
+input::placeholder,textarea::placeholder{color:#9aa5b6}
+#toast{position:absolute;z-index:110;max-width:80%;top:45%;left:50%;transform:translate(-50%,-50%);color:white;pointer-events:none;background:#172133dd;border-radius:12px;padding:15px;font-size:14px;text-align:center}
+#modal{position:absolute;z-index:100;inset:0;display:grid;place-items:center;background:#0d193a63}
+#dialog{width:82%;background:#112e3d;border:1px solid #336476;text-align:center;border-radius:18px;overflow:hidden}
+#dialog h3{margin:25px 20px 12px}
+#dialog p{font-size:15px;line-height:1.7;margin:0 25px 25px;color:#b5cfdf}
+#dialog section{display:flex}
+#dialog .menu-list{flex-direction:column}
+#dialog .menu-list button{min-height:46px}
+#dialog button{flex:1;color:#54e2c8;border-top:1px solid #305162;font-weight:500;background:#143647;border-radius:0;min-height:54px}
+#dialog button:first-child{color:#b2ccd9}
+#dialog button+button{border-left:1px solid #305162}
+#page .map-area{overflow:hidden}
+#page .task-actions{bottom:63px}
+#page input,#page textarea{color:#ebf8fc}
+canvas{display:block;touch-action:none}
+wx-text{display:inline}
+#page wx-road-map{display:block;height:100%}
+</style>
+<style id="styles"></style>
+</head>
+<body>
+<div id="phone">
+  <div id="native"><div id="back">‹</div><span></span></div>
+  <div id="capsule"><b>•••</b><i></i><b>⦿</b></div>
+  <div id="page"></div>
+  <div id="tabs"></div>
+  <div id="toast" hidden></div>
+  <div id="modal" hidden><div id="dialog"></div></div>
+</div>
+<script>/*PREVIEW*/</script>
+</body>
+</html>

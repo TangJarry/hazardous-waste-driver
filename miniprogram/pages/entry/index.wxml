@@ -1,0 +1,61 @@
+<view class="screen with-actions" wx:if="{{trip}}">
+  <view class="timing timing-inline spread {{timing.level}}" wx:if="{{timing}}">
+    <text>{{timing.end?'预约截止 '+timing.end:'预约时限'}}</text>
+    <text>{{timing.level==='near'?'临近超时 · ':''}}{{timing.text}}</text>
+  </view>
+  <view class="card">
+    <view class="row"><view class="tag">{{trip.current.end?'处理中心':'第 '+trip.current.number+' 站'}}</view><text class="small muted gap">{{trip.id}}</text></view>
+    <view class="title space-lg">{{trip.current.point.title}}</view>
+    <view class="muted medium space">{{trip.current.point.address}}</view>
+    <view class="muted medium" wx:if="{{!trip.current.end}}">{{trip.current.point.site}} · {{trip.current.precautions||'请核对现场标签和实际水量'}}</view>
+    <view class="separator"/>
+    <block wx:if="{{trip.current.end}}">
+      <view wx:for="{{trip.stops}}" wx:key="id">
+        <view class="spread medium space" wx:if="{{!item.end}}"><text>{{item.point.title}}</text><text>{{item.record.amount}} 吨</text></view>
+      </view>
+      <view class="spread space-lg bold"><text>实际收运合计</text><text class="blue">{{trip.collected}} 吨</text></view>
+    </block>
+    <view wx:else class="spread medium"><text>预计 {{trip.current.amount}} 吨</text><text class="blue">剩余核载 {{remaining}} 吨</text></view>
+  </view>
+  <view class="card scan-card {{trip.verification?'verified':''}}">
+    <view class="spread">
+      <view class="row">
+        <image class="icon lg" src="/assets/scan.svg"/>
+        <view class="head gap">订单核销</view>
+      </view>
+      <view wx:if="{{trip.verification}}" class="badge done"><view class="dot"/>已核销</view>
+      <button wx:else class="scan-btn" disabled="{{scanning}}" bindtap="scan">{{scanning?'扫码中…':'扫码核销'}}</button>
+    </view>
+    <block wx:if="{{trip.verification}}">
+      <view class="kv"><text>订单编码</text><text selectable>{{trip.verification.code}}</text></view>
+      <view class="kv"><text>核销时间</text><text>{{trip.verification.time}}</text></view>
+    </block>
+    <block wx:else>
+      <view class="note space">{{trip.current.end?'请扫描处理厂出示的交接码。':'请扫描本站交接人出示的订单二维码或条形码。'}}</view>
+      <view class="scan-error medium space" wx:if="{{scanError}}">{{scanError}}</view>
+    </block>
+  </view>
+  <view class="card fields">
+    <view class="head">{{trip.current.end?'接收信息':'废水信息'}}</view>
+    <block wx:if="{{!trip.current.end}}">
+      <view class="label">废水类别</view>
+      <input class="field" value="{{fields.type}}" data-field="type" bindinput="change" maxlength="30" placeholder="请输入废水类别"/>
+    </block>
+    <view class="label">{{trip.current.end?'厂方接收量':'实际收运量'}}（吨）</view>
+    <input class="field quantity" type="digit" value="{{fields.amount}}" data-field="amount" bindinput="change" maxlength="9" placeholder="0.000"/>
+    <view class="label">计量依据</view>
+    <view class="spread">
+      <view wx:for="{{sources}}" wx:key="*this" class="method {{fields.source===item?'chosen':''}}" bindtap="choose" data-source="{{item}}">{{item}}</view>
+    </view>
+    <view class="label">{{trip.current.end?'厂方接收人':'现场交接人'}}</view>
+    <input class="field" placeholder="请输入模拟姓名" maxlength="20" value="{{fields.person}}" data-field="person" bindinput="change"/>
+    <view class="label">备注 <text class="muted small">{{trip.current.end?'有量差时必填':'选填'}}</text></view>
+    <textarea class="field memo" placeholder="{{trip.current.end?'如存在量差，请填写原因':'补充说明现场情况'}}" maxlength="150" value="{{fields.note}}" bindinput="change" data-field="note"/>
+    <view wx:if="{{trip.current.end}}" class="row verify" bindtap="toggle">
+      <view class="box center {{fields.confirmed?'checked':''}}"><image wx:if="{{fields.confirmed}}" class="icon sm" src="/assets/check.svg"/></view>
+      <text class="gap">已与厂方核对水量并完成交接</text>
+    </view>
+  </view>
+  <view class="note">本次登记仅保存在当前设备。请使用虚拟数据。</view>
+  <view class="bottom"><button disabled="{{busy||!trip.verification}}" bindtap="submit">{{!trip.verification?'请先扫码核销':trip.current.end?'确认交接并完成任务':'确认收到废水'}}</button></view>
+</view>

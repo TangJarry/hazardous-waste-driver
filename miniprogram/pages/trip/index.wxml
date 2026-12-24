@@ -1,0 +1,41 @@
+<view class="screen with-actions" wx:if="{{trip}}">
+  <view class="card completion">
+    <image class="success" src="/assets/complete.svg"/>
+    <view class="title">交接完成</view>
+    <view class="muted medium space">{{trip.id}} · {{trip.receipt.time}}</view>
+    <view class="separator"/>
+    <view class="row">
+      <view class="grow"><view class="head">{{trip.collected}} 吨</view><text class="muted small">实际收运</text></view>
+      <view class="grow"><view class="head">{{trip.receipt.amount}} 吨</view><text class="muted small">厂方接收</text></view>
+      <view class="grow"><view class="head {{trip.receipt.difference?'warn':'green'}}">{{trip.receipt.difference}} 吨</view><text class="muted small">接收量差</text></view>
+    </view>
+  </view>
+  <view class="card">
+    <view class="head">派单信息</view>
+    <view class="kv"><text>任务来源</text><text>{{trip.demo?'多站模拟派单':'平台收水联单'}}</text></view>
+    <view class="kv"><text>预约时段</text><text>{{trip.day}} {{trip.slot}}</text></view>
+    <view class="kv"><text>驾驶员</text><text>{{trip.car.driver}} · {{trip.car.plate}}</text></view>
+    <view class="kv" wx:if="{{trip.acceptedAt}}"><text>确认时间</text><text>{{trip.acceptedAt}}</text></view>
+    <view class="kv"><text>预计收运</text><text>{{trip.total}} 吨</text></view>
+    <view class="kv"><text>处理厂</text><text>{{trip.destination.title}}</text></view>
+  </view>
+  <view class="card">
+    <view class="spread">
+      <text class="head">收运记录</text>
+      <text class="medium green" bindtap="expand">查看路线</text>
+    </view>
+    <view wx:for="{{trip.stops}}" wx:key="id">
+      <view class="separator"/>
+      <view class="row"><view class="tag">{{item.end?'交接':item.number+' 站'}}</view><text class="bold gap">{{item.point.title}}</text></view>
+      <view class="muted medium space">{{item.point.address}} {{item.point.site}}</view>
+      <view class="medium space">{{item.end?'厂方接收':item.record.type}} {{item.record.amount}} 吨 · {{item.record.source}}</view>
+      <view class="small muted space" wx:if="{{item.record.person}}">{{item.end?'接收人':'交接人'}} · {{item.record.person}}</view>
+      <view class="small muted" wx:if="{{item.record.arrivedAt}}">到达 · {{item.record.arrivedAt}}</view>
+      <view class="small green" wx:if="{{item.record.verification}}">已核销 · {{item.record.verification.code}} · {{item.record.verification.time}}</view>
+      <view class="small muted" wx:else>无本机核销记录</view>
+      <view class="small muted">确认 · {{item.record.time}}</view>
+      <view class="small muted" wx:if="{{item.record.note}}">备注 · {{item.record.note}}</view>
+    </view>
+  </view>
+  <view class="bottom"><button bindtap="home">返回当前任务</button></view>
+</view>

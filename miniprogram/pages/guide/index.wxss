@@ -1,0 +1,9 @@
+.guide{height:100vh;background:#0e2330;display:flex;flex-direction:column}
+.bar{background:#0d393e;color:#dffffa;padding:28rpx 32rpx;position:relative}
+.bar .title{margin-top:6rpx}
+.play{border:2rpx solid #47cdb6;color:#66f1d6;padding:12rpx 22rpx;border-radius:16rpx}
+.line{position:absolute;bottom:0;left:0;height:7rpx;background:#64ffda}
+.timing{border-radius:0;padding:14rpx 30rpx}
+.overview{height:100rpx;padding:0 32rpx}
+.map-area{flex:1;min-height:270rpx}
+.details{border-top:1px solid #205065;padding:25rpx 26rpx calc(24rpx + env(safe-area-inset-bottom))}

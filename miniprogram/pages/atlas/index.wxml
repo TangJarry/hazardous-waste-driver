@@ -1,0 +1,40 @@
+<view class="atlas">
+  <view class="row tools">
+    <view class="search row grow">
+      <image class="icon" src="/assets/search.svg"/>
+      <input class="grow gap" placeholder="搜索企业、实验室或镇街" value="{{query}}" bindfocus="search" bindinput="filter" confirm-type="search"/>
+    </view>
+    <view class="blue gap-lg" wx:if="{{searching}}" bindtap="close">取消</view>
+  </view>
+  <view class="map-area" wx:if="{{!searching}}">
+    <road-map id="map" focus="{{focus}}" bind:pick="pick"/>
+  </view>
+  <scroll-view class="results" wx:if="{{searching}}" scroll-y="{{true}}">
+    <view class="small muted">共 {{results.length}} 个点位</view>
+    <view class="item spread" wx:for="{{results}}" wx:key="id" bindtap="select" data-id="{{item.index}}">
+      <view>
+        <view class="bold">{{item.title}}</view>
+        <view class="muted small">{{item.town}} · {{item.site||item.type}}</view>
+      </view>
+      <image class="icon sm" src="/assets/arrow.svg"/>
+    </view>
+    <view class="empty" wx:if="{{!results.length}}">未找到匹配的点位</view>
+  </scroll-view>
+  <view wx:elif="{{point}}" class="details">
+    <view class="spread">
+      <view class="head">{{point.title}}</view><view class="blue medium" bindtap="close">返回全市</view>
+    </view>
+    <view class="muted medium space">{{point.address}}</view>
+    <view class="medium space">{{point.site||point.type}} {{point.waterType}} · 联系人 {{point.contact}}</view>
+    <view class="muted small space">{{point.coord}} · WGS84</view>
+    <button class="secondary space-lg" bindtap="locate">在微信地图查看模拟位置</button>
+  </view>
+  <view wx:else class="details">
+    <view class="spread">
+      <text class="head">东莞市</text>
+      <view class="row medium"><view class="dot green"/>收集点 {{points.length-plants}}</view>
+      <view class="row medium"><view class="dot warn"/>处理中心 {{plants}}</view>
+    </view>
+    <view class="note space">点击标记查看模拟点位，双指缩放可查看道路。</view>
+  </view>
+</view>

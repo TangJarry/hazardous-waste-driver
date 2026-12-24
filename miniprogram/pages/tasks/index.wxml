@@ -1,0 +1,111 @@
+<view class="brand row" style="padding-top:{{top}}px;height:{{bar+top}}px">
+  <image class="logo" src="/assets/logo.svg"/>
+  <view class="brand-type"><view>危废监管平台</view><view class="latin">WASTE SUPERVISION</view></view>
+  <view class="brand-divider"/>
+  <view class="green medium bold">收运司机端</view>
+</view>
+<view class="identity spread">
+  <view class="row"><image class="icon" src="/assets/truck.svg"/><text class="gap bold">{{car.driver}}</text><text class="plate">{{car.plate}}</text><text class="muted small">核载 {{car.capacity}} 吨</text></view>
+  <view class="row small muted"><view class="dot green"/>模拟数据</view>
+</view>
+<view wx:if="{{trip}}" class="desk with-actions">
+  <view class="card order">
+    <view class="spread">
+      <view class="row"><text class="head">当前派单</text><text class="ref num gap-lg" selectable>{{trip.id}}</text></view>
+      <view class="badge {{trip.status}}"><view class="dot"/>{{trip.label}}</view>
+    </view>
+    <view class="appointment spread">
+      <view class="row muted small"><image class="icon sm" src="/assets/calendar.svg"/><text class="gap">预约时段</text></view>
+      <text class="num">{{trip.day}}　{{trip.slot || '未预约'}}</text>
+    </view>
+    <view class="timing {{timing.level}} spread" wx:if="{{timing}}">
+      <view class="row"><image wx:if="{{timing.level==='late'}}" class="icon sm" src="/assets/alarm.svg"/><image wx:elif="{{timing.level==='near'}}" class="icon sm" src="/assets/near.svg"/><image wx:else class="icon sm" src="/assets/clock.svg"/><text class="gap">{{timing.level==='near'?'临近超时 · ':''}}{{timing.text}}</text></view>
+      <text class="small">当前 {{timing.clock}}</text>
+    </view>
+    <view class="row metrics">
+      <view class="measure"><view><text class="number green">{{trip.count}}</text>站</view><text class="muted small">收集点</text></view>
+      <view class="measure"><view><text class="number">{{trip.total}}</text>吨</view><text class="muted small">预计收运</text></view>
+      <view class="measure"><view><text class="number">{{trip.km}}</text>公里</view><text class="muted small">总里程</text></view>
+      <view class="measure"><view><text class="number">{{trip.mins}}</text>分钟</view><text class="muted small">行驶用时</text></view>
+    </view>
+  </view>
+
+  <view class="current card" wx:if="{{trip.status==='active'}}">
+    <view class="spread small">
+      <text class="green bold">{{trip.current.arrived?'已到达':trip.current.end?'前往交接':'下一站'}}</text>
+      <text class="muted">已收 {{trip.cursor}}/{{trip.count}} 站 · {{trip.collected}} 吨</text>
+    </view>
+    <view class="spread space">
+      <view class="head">{{trip.current.point.title}}</view>
+      <view class="where row" bindtap="position" data-index="{{trip.current.point.index}}"><image class="icon sm" src="/assets/pin.svg"/>位置</view>
+    </view>
+    <view class="medium muted">{{trip.current.point.address}} {{trip.current.point.site}}</view>
+    <view class="medium space" wx:if="{{!trip.current.end}}">{{trip.current.waterType}} · 预计 {{trip.current.amount}} 吨</view>
+    <view class="medium space" wx:else>全部站点已收运，待厂方核对签收。</view>
+    <view class="small blue space">{{trip.current.arrived?'到达时间 '+trip.arrivedAt:'本段 '+trip.current.km+' 公里 · 约 '+trip.current.mins+' 分钟'}}</view>
+    <view class="small space" wx:if="{{trip.current.arrived}}">{{trip.verification?'本站已核销 · '+trip.verification.code:'请向现场交接人索取本站订单码'}}</view>
+  </view>
+
+  <view class="map-panel card">
+    <view class="board">
+      <road-map compact="{{true}}" trip="{{trip}}" bind:expand="expand"/>
+      <view class="caption row" bindtap="expand"><image class="icon sm" src="/assets/route.svg"/><text class="gap">收运路线</text></view>
+      <view class="zoom center" bindtap="expand" aria-label="全屏查看路线"><image class="icon" src="/assets/expand.svg"/></view>
+    </view>
+    <view class="destination spread" bindtap="position" data-index="{{trip.destination.index}}">
+      <view class="row"><view class="end-pin center">交</view><text class="gap bold">{{trip.destination.title}}</text></view>
+      <view class="row muted small">{{trip.destination.town}}<image class="icon sm gap" src="/assets/arrow.svg"/></view>
+    </view>
+  </view>
+
+  <view class="card stops">
+    <view class="spread heading">
+      <text class="head">站点明细</text>
+      <text class="muted small">已收运 <text class="green bold">{{trip.cursor}} / {{trip.count}}</text> 站</text>
+    </view>
+    <view wx:for="{{trip.stops}}" wx:key="id" class="station {{item.end?'last':''}}">
+      <view class="sequence center {{item.end?'plant':item.done?'finished':''}}">{{item.end?'交':item.done?'✓':item.number}}</view>
+      <view class="spread">
+        <view class="name grow {{item.current?'green':''}}">{{item.point.title}}</view>
+        <view class="where row" bindtap="position" data-index="{{item.point.index}}"><image src="/assets/pin.svg" class="icon sm"/>位置</view>
+      </view>
+      <view class="medium water" wx:if="{{!item.end}}">{{item.point.site}} · {{item.waterType}} · {{item.amount}} 吨</view>
+      <view wx:else class="medium water">指定处理厂 · 厂方签收</view>
+      <view class="muted small">{{item.point.address}}</view>
+      <view class="muted small">联系人 {{item.point.contact}} · 本段 {{item.km}} 公里 / {{item.mins}} 分钟</view>
+      <view class="warn small" wx:if="{{item.precautions}}">{{item.precautions}}</view>
+      <view class="record small" wx:if="{{item.record}}">
+        <view class="green bold">已收运 {{item.record.amount}} 吨 · {{item.record.type}} · {{item.record.source}}</view>
+        <view class="muted">{{item.record.time}} {{item.record.person}}</view>
+        <view class="green" wx:if="{{item.record.verification}}">已核销 · {{item.record.verification.code}}</view>
+        <view class="muted" wx:if="{{item.record.note}}">{{item.record.note}}</view>
+      </view>
+    </view>
+  </view>
+  <view class="card manifest">
+    <view class="head">派单信息</view>
+    <view class="kv"><text>任务编号</text><text selectable>{{trip.id}}</text></view>
+    <view class="kv"><text>任务来源</text><text>{{trip.demo?'多站模拟派单':'平台收水联单'}}</text></view>
+    <view class="kv"><text>承运单位</text><text>{{trip.carrier}}</text></view>
+    <view class="kv" wx:if="{{trip.licence}}"><text>运输证号</text><text>{{trip.licence}}</text></view>
+    <view class="kv"><text>车辆及司机</text><text>{{trip.car.plate}} · {{trip.car.driver}}</text></view>
+    <view class="kv"><text>废水类别</text><text>{{trip.waterTypes}}</text></view>
+    <view class="kv"><text>出车及交接点</text><text>{{trip.destination.title}}</text></view>
+    <view class="kv" wx:if="{{trip.acceptedAt}}"><text>确认时间</text><text>{{trip.acceptedAt}}</text></view>
+    <view class="separator"/>
+    <view class="note">路线由系统规划，模拟用时不含现场作业。须按顺序完成所有收集点并与厂方交接。</view>
+  </view>
+  <view class="bottom task-actions">
+    <button wx:if="{{trip.status==='pending'}}" bindtap="start">确认任务并出发<image class="icon gap" src="/assets/forward.svg"/></button>
+    <block wx:else>
+      <button wx:if="{{!trip.current.arrived}}" class="secondary" bindtap="navigate"><image class="icon" src="/assets/go.svg"/><text class="gap">模拟导航</text></button>
+      <button bindtap="enter">{{trip.current.arrived?(!trip.verification?'扫码核销并登记':trip.current.end?'办理厂方交接':'填写收运信息'):(trip.current.end?'已到处理厂':'已到达')}}</button>
+    </block>
+  </view>
+</view>
+<view wx:else class="empty">
+  <image src="/assets/complete.svg"/>
+  <view class="title">{{completed?'全部派单已完成':'等待平台派单'}}</view>
+  <view class="muted space">新任务派发后将在这里显示</view>
+  <button wx:if="{{completed}}" class="secondary space-lg" bindtap="receipts">查看交接回单</button>
+</view>

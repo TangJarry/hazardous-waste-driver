@@ -1,0 +1,45 @@
+{
+  "pages": [
+    "pages/tasks/index",
+    "pages/atlas/index",
+    "pages/account/index",
+    "pages/trip/index",
+    "pages/guide/index",
+    "pages/entry/index"
+  ],
+  "window": {
+    "backgroundColor": "#06141f",
+    "navigationBarTextStyle": "white",
+    "navigationBarBackgroundColor": "#091c29",
+    "navigationBarTitleText": "收运司机端",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#97b3c6",
+    "selectedColor": "#54e2c8",
+    "borderStyle": "black",
+    "backgroundColor": "#091c29",
+    "list": [
+      {
+        "pagePath": "pages/tasks/index",
+        "text": "当前任务",
+        "iconPath": "assets/tasks.png",
+        "selectedIconPath": "assets/tasks-on.png"
+      },
+      {
+        "pagePath": "pages/atlas/index",
+        "text": "点位地图",
+        "iconPath": "assets/map.png",
+        "selectedIconPath": "assets/map-on.png"
+      },
+      {
+        "pagePath": "pages/account/index",
+        "text": "我的",
+        "iconPath": "assets/me.png",
+        "selectedIconPath": "assets/me-on.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

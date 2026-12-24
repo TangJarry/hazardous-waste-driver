@@ -1,0 +1,12 @@
+{
+  "name": "hazardous-waste-driver",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "watch": "node scripts/sync.mjs --watch",
+    "test": "node --test tests/*.test.cjs",
+    "preview": "node scripts/preview.mjs",
+    "codes": "node scripts/order-codes.mjs"
+  }
+}

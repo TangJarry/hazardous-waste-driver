@@ -1,0 +1,40 @@
+.brand{background:#081923;padding-left:26rpx}
+.logo{height:58rpx;width:58rpx;margin-right:13rpx}
+.brand-type{font-size:33rpx;font-weight:700;line-height:1.22;letter-spacing:1rpx}
+.latin{font-family:Arial,sans-serif;font-size:14rpx;color:#9bbec6;letter-spacing:1.75rpx;font-weight:600;margin-top:4rpx}
+.brand-divider{height:40rpx;width:1px;background:#315367;margin:0 23rpx}
+.identity{background:#0b202e;border-top:1px solid #1e4253;border-bottom:1px solid #1c4355;padding:17rpx 28rpx;font-size:26rpx}
+.plate{padding:0 18rpx;margin-right:18rpx;border-right:1px solid #355563;line-height:1.1}
+.desk{padding-left:22rpx;padding-right:22rpx;padding-top:20rpx}
+.order{padding:22rpx 26rpx 24rpx}
+.ref{font-size:27rpx;color:#b4d1df;letter-spacing:.5rpx}
+.appointment{margin:16rpx 0 17rpx;font-size:27rpx}
+.appointment .icon{width:29rpx;height:29rpx}
+.metrics{margin:24rpx -20rpx 0}
+.measure{flex:1;text-align:center;color:#bdd2e0;font-size:22rpx;position:relative}
+.measure+.measure:before{content:"";position:absolute;top:12rpx;left:0;height:58rpx;width:1px;background:#254454}
+.measure>view{line-height:1.2;margin-bottom:6rpx}
+.number{color:#eff9ff;font-size:39rpx;font-weight:700;letter-spacing:-.6rpx;margin-right:6rpx;font-family:"DIN Alternate",Arial,sans-serif}
+.number.green{color:#54e2c8}
+.card.current{background:#0d3039;border-color:#20b9ad}
+.map-panel.card{padding:0;overflow:hidden}
+.board{position:relative;height:386rpx}
+.caption,.zoom{position:absolute;top:17rpx;border:1px solid #31566a;background:rgba(8,27,39,.93);font-size:25rpx;border-radius:12rpx;color:#dcfaff}
+.caption{left:17rpx;padding:10rpx 15rpx}
+.zoom{right:17rpx;width:62rpx;height:62rpx}
+.destination{padding:18rpx 24rpx;border-top:1px solid #23495d}
+.end-pin,.sequence{width:40rpx;height:40rpx;border-radius:50%;font-size:23rpx;font-weight:700;color:#072b32;background:#54e2c8}
+.plant,.end-pin{color:#101f30;background:#ffc162}
+.stops .heading{border-bottom:1px solid #234455;padding-bottom:20rpx}
+.station{position:relative;padding:22rpx 0 12rpx 60rpx;line-height:1.65}
+.station:not(.last):before{content:"";position:absolute;left:19rpx;top:70rpx;height:calc(100% - 50rpx);border-left:2rpx dashed #39657b}
+.sequence{position:absolute;left:0;top:29rpx}
+.finished{background:#184f51;color:#77f5db}
+.name{font-size:30rpx;font-weight:600}
+.where{color:#60e7d2;font-size:25rpx;min-height:52rpx}
+.where .icon{margin-right:5rpx}
+.water{margin:4rpx 0 6rpx;color:#cee5f0}
+.record{margin-top:12rpx;padding:16rpx;background:#0e353c;border-radius:10rpx;overflow-wrap:anywhere}
+.empty .title{color:#ecf9ff}
+.empty button{width:70%;margin:40rpx auto}
+.task-actions{padding-bottom:18rpx}

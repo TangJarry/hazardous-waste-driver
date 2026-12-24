@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+preview.html linguist-generated=true
+docs/order-codes.html linguist-generated=true
+miniprogram/data/*.js linguist-generated=true

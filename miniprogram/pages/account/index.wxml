@@ -1,0 +1,42 @@
+<view class="screen">
+  <view class="card">
+    <view class="row">
+      <view class="portrait center"><image src="/assets/truck.svg"/></view>
+      <view class="grow gap-lg">
+        <view class="row"><text class="title">{{car.driver}}</text><view class="tag gap">收运司机</view></view>
+        <view class="medium muted space">{{car.plate}} · 核载 {{car.capacity}} 吨</view>
+      </view>
+      <text class="medium muted">{{car.zone}}</text>
+    </view>
+    <view class="separator"/>
+    <view class="spread stats">
+      <view class="grow"><view class="title green">{{done.length}} 单</view><text class="muted small">已完成</text></view>
+      <view class="grow"><view class="title">{{total}} 吨</view><text class="muted small">已交接收运量</text></view>
+    </view>
+  </view>
+  <view class="card">
+    <view class="head">交接回单</view>
+    <view wx:if="{{!done.length}}" class="note space">与处理中心完成交接后，回单会保存在这里。</view>
+    <view wx:for="{{done}}" wx:key="id" class="spread ticket" bindtap="receipt" data-id="{{item.id}}">
+      <view class="grow">
+        <view class="bold">{{item.id}} · {{item.count}} 站</view>
+        <view class="medium space">{{item.name}} · 接收 {{item.received}} 吨</view>
+        <view class="small muted">{{item.time}} <text class="warn" wx:if="{{item.difference}}">量差 {{item.difference}} 吨</text></view>
+      </view>
+      <image class="icon" src="/assets/arrow.svg"/>
+    </view>
+  </view>
+  <view class="card">
+    <view class="head">数据与地图</view>
+    <view class="kv"><text>监管平台</text><text>{{origin}} · 只读</text></view>
+    <view class="kv"><text>业务日</text><text>{{day}}</text></view>
+    <view class="kv"><text>快照版本</text><text>{{version}}</text></view>
+    <view class="kv"><text>地图数据日期</text><text>{{date}}</text></view>
+    <view class="separator"/>
+    <view class="note">按平台顺序逐单执行，完成厂方交接后再派下一单。预约截止前 30 分钟开始预警，超时后仍须完成。</view>
+    <view class="note space">演示使用平台业务日和设备当前时分。办理记录仅保存在本机，操作时间按设备实际日期记录。</view>
+    <view class="note space">企业与位置为虚构样本，模拟路线仅供演练，不可用于实际行车。</view>
+    <view class="note space" selectable>© OpenStreetMap contributors · ODbL 1.0 https://www.openstreetmap.org/copyright</view>
+  </view>
+  <button class="secondary" wx:if="{{finished}}" bindtap="reset">重新演示全部派单</button>
+</view>

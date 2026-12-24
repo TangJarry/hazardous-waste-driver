@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "点位地图",
+  "usingComponents": {
+    "road-map": "/components/road-map/index"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "交接回单",
+  "usingComponents": {
+    "road-map": "/components/road-map/index"
+  }
+}
